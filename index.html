@@ -1,53 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pedro | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="./img/logo.svg" type="image/svg+xml">
-    <meta name="description" content="Portfolio de Pedro Magro Blanco, estudiante de ASIR en Madrid. Proyectos de administración de sistemas, redes y ciberseguridad. Disponible para prácticas en empresa.">
-    <meta name="author" content="Pedro Magro Blanco">
-    <meta name="keywords" content="Pedro Magro Blanco, portfolio, ASIR, administración de sistemas, redes, ciberseguridad, prácticas, Madrid">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0d1117">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./img/logo.png" type="image/png" />
+    <meta
+      name="description"
+      content="Portfolio de Pedro Magro Blanco, estudiante de ASIR en Madrid. Proyectos de administración de sistemas, redes y ciberseguridad. Disponible para prácticas en empresa."
+    />
+    <meta name="author" content="Pedro Magro Blanco" />
+    <meta
+      name="keywords"
+      content="Pedro Magro Blanco, portfolio, ASIR, administración de sistemas, redes, ciberseguridad, prácticas, Madrid"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#formacion">Formación</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#formacion">Formación</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    
-    <section id="inicio">
-        <h1>Bienvenido a mi Portfolio</h1> 
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
 
+    <section id="inicio">
+      <div class="inicio-contenido">
+        <h1>INICIO</h1>
+        <h2>Pedro Magro Blanco<span>_</span></h2>
+        <p class="rol">Estudiante de ASIR · Sistemas, redes y ciberseguridad</p>
+        <p class="texto">
+          Me gusta entender cómo funcionan las cosas por dentro: cómo se
+          comunican los equipos en una red, cómo se monta un servidor y, sobre
+          todo, cómo se protege. Por eso estudio ASIR y quiero especializarme en
+          ciberseguridad.
+        </p>
+        <p class="texto">
+          En clase y por mi cuenta trasteo con <strong>Linux</strong>,
+          <strong>Windows Server</strong>, <strong>Cisco Packet Tracer</strong>,
+          <strong>VirtualBox</strong> y <strong>DBeaver</strong>. Además, vengo
+          de la natación de competición, donde fui capitán del equipo de
+          relevos: sé lo que es ser constante y trabajar en equipo.
+        </p>
+        <ul class="datos">
+          <li><span>Ubicación</span>Madrid, España</li>
+          <li><span>Estudios</span>1º de ASIR</li>
+          <li><span>Idiomas</span>Español · Inglés A2</li>
+          <li><span>Estado</span>Buscando prácticas</li>
+        </ul>
+      </div>
     </section>
-    
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+
     <section id="sobre-mi">
-        <h1>Sobre mí</h1>
+      <div class="contenido">
+        <div class="collage">
+          <img src="./img/sobre-mi/A.png" alt="A" id="foto1" />
+          <img src="./img/sobre-mi/B.png" alt="B" id="foto2" />
+          <img src="./img/sobre-mi/C.png" alt="C" id="foto3" />
+          <img src="./img/sobre-mi/D.png" alt="D" id="foto4" />
+        </div>
+        <div class="descripcion">
+          <h1>Sobre mí</h1>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+            Exercitationem est sed tempora dolor tenetur sit eius nisi hic
+            temporibus amet, distinctio repellendus qui illo harum quia.
+            Cupiditate corrupti veniam aperiam!
+          </p>
+        </div>
+      </div>
     </section>
+
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
 
     <section id="formacion">
-        <h1>Bienvenido a mi Portfolio</h1>
+      <h1>Formación</h1>
+      <ol class="linea-tiempo">
+        <li class="actual">
+          <p class="fecha">Sept 2026 — Jun 2028 <span>En curso</span></p>
+          <h3>
+            Grado Superior en Administración de Sistemas Informáticos en Red
+            (ASIR)
+          </h3>
+          <p class="centro">Prometeo by ThePower · Madrid · Presencial</p>
+          <ul>
+            <li>Sistemas operativos</li>
+            <li>Redes</li>
+            <li>Hardware</li>
+            <li>Bases de datos</li>
+            <li>Lenguajes de marcas</li>
+          </ul>
+        </li>
+        <li>
+          <p class="fecha">Sept 2024 — Jun 2026</p>
+          <h3>Bachillerato de Ciencias y Tecnología</h3>
+          <p class="centro">Colegio Sagrada Familia de Urgel · Madrid</p>
+        </li>
+      </ol>
     </section>
 
-    <section id="habilidades">
-        <h1>Bienvenido a mi Portfolio</h1>
-    </section>
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
 
     <section id="proyectos">
-        <h1>Bienvenido a mi Portfolio</h1>
+      <h1>Proyectos</h1>
+      <div>
+        <a href="#proyecto1">
+          <img src="./img/proyectos/proyecto1.png" alt="Proyecto 1" />
+          <p>Nombre del proyecto 1.</p>
+        </a>
+        <a href="#proyecto2">
+          <img src="./img/proyectos/proyecto2.png" alt="Proyecto 2" />
+          <p>Nombre del proyecto 2.</p>
+        </a>
+        <a href="#proyecto3">
+          <img src="./img/proyectos/proyecto3.png" alt="Proyecto 3" />
+          <p>Nombre del proyecto 3.</p>
+        </a>
+      </div>
+
+      <!-- VENTANAS DE LOS PROYECTOS -->
+      <aside id="proyecto1">
+        <a href="#proyectos"></a>
+        <article>
+          <a href="#proyectos">&times;</a>
+          <img src="./img/proyectos/proyecto1.png" alt="Proyecto 1" />
+          <div>
+            <h2>Nombre del proyecto 1</h2>
+            <p>
+              Explicación del proyecto: qué hiciste y qué herramientas usaste.
+            </p>
+          </div>
+        </article>
+      </aside>
+
+      <aside id="proyecto2">
+        <a href="#proyectos"></a>
+        <article>
+          <a href="#proyectos">&times;</a>
+          <img src="./img/proyectos/proyecto2.png" alt="Proyecto 2" />
+          <div>
+            <h2>Nombre del proyecto 2</h2>
+            <p>Explicación del proyecto.</p>
+          </div>
+        </article>
+      </aside>
+
+      <aside id="proyecto3">
+        <a href="#proyectos"></a>
+        <article>
+          <a href="#proyectos">&times;</a>
+          <img src="./img/proyectos/proyecto3.png" alt="Proyecto 3" />
+          <div>
+            <h2>Nombre del proyecto 3</h2>
+            <p>Explicación del proyecto.</p>
+          </div>
+        </article>
+      </aside>
     </section>
 
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+
     <section id="contacto">
-        <h1>Bienvenido a mi Portfolio</h1>
+      <h1>Contacto</h1>
+      <p class="caja">
+        ¿Tienes una oferta de prácticas o quieres comentarme algo? Escríbeme y
+        te respondo lo antes posible.
+      </p>
+      <p class="estado"><span></span>Disponible para prácticas</p>
+      <div class="botones">
+        <div>
+          <img src="./img/contacto/email.svg" alt="Email" />
+          <p>EMAIL<span>pedromb03072008@gmail.com</span></p>
+        </div>
+        <div>
+          <img src="./img/contacto/linkedin.svg" alt="LinkedIn" />
+          <p>LINKEDIN<span>#Pedro Magro</span></p>
+        </div>
+        <div>
+          <img src="./img/contacto/github.svg" alt="GitHub" />
+          <p>GITHUB<span>#Pedro Magro</span></p>
+        </div>
+        <div>
+          <img src="./img/contacto/telefono.svg" alt="Teléfono" />
+          <p>TELÉFONO<span>+34 679 51 96 43</span></p>
+        </div>
+      </div>
     </section>
-</body>
+
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+    <footer>
+      <p>2023 Mi Portfolio. Todos los derechos reservados.</p>
+    </footer>
+  </body>
 </html>

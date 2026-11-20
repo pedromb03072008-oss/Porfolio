@@ -1,33 +1,55 @@
+/* =========================================================
+   VARIABLES
+   ========================================================= */
 :root {
-
+  /* Colores */
   --fondo:            #0d1117;
-  --color-primario:    #65c40c; 
+  --color-primario:   #65c40c;
   --color-secundario: #e6edf3;
-  --color-terciario: #8b949e;
-  /* Margenes y espaciado */
-  --margen:        30px;
-  --padding:       20px;
+  --color-terciario:  #8b949e;
+  --color-resaltado:  #a2a3a4;
 
+  /* Márgenes y espaciado */
+  --margen:  30px;
+  --padding: 20px;
+
+  /* Fuentes */
   --fuente-titulos: "JetBrains Mono", monospace;
-  --fuente-texto: "Inter", sans-serif;
+  --fuente-texto:   "Inter", sans-serif;
 }
 
+
+/* =========================================================
+   RESET Y ESTILOS GENERALES
+   ========================================================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--fondo);
   color: var(--color-terciario);
 }
 
-h1,h2 {
+h1 {
   color: var(--color-primario);
   font-family: var(--fuente-titulos);
+  font-size: 4rem;
 }
 
-h3,h4,p,a,ul {
+h2 {
+  color: var(--color-primario);
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+}
+
+h3, h4, p, a, ul {
   font-family: var(--fuente-texto);
 }
 
@@ -44,28 +66,646 @@ ul {
   list-style-type: none;
 }
 
+
+/* =========================================================
+   MENÚ
+   ========================================================= */
 body > nav {
   display: flex;
   justify-content: space-between;
   padding: var(--padding);
   background-color: var(--fondo);
-  position:fixed;
+  position: fixed;
   width: 100%;
   z-index: 1;
 }
 
+body > nav > a {
+  margin-right: var(--margen);
+  margin-left: var(--margen);
+}
+
+
+/* =========================================================
+   INICIO
+   ========================================================= */
 #inicio {
   margin: 0;
-  height: 100vh; 
-  background-image: url('./img/Inicio/1.png');
+  height: 100vh;  
+  min-height: 100vh;
+  background-image: url('./img/Inicio/cmatrix-fondo.png');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat; 
-  min-height: 100vh;  
+  background-repeat: no-repeat;
 }
 
 #inicio > h1 {
   padding-top: 100px;
   padding-left: var(--padding);
+}
+
+.inicio-contenido {
+  padding: 100px var(--padding) var(--padding);
+  margin-right: 650px;
+}
+
+.inicio-contenido > h2 {
+  color: var(--color-secundario);
   font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+/* Cursor de terminal que parpadea */
+.inicio-contenido > h2 > span {
+  color: var(--color-primario);
+  animation: parpadeo 1s step-end infinite;
+}
+
+.inicio-contenido > .rol {
+  font-family: var(--fuente-titulos);
+  color: var(--color-secundario);
+  margin-bottom: 15px;
+}
+
+.inicio-contenido > .texto {
+  max-width: 550px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* Tecnologías resaltadas en blanco dentro del texto */
+.inicio-contenido > .texto > strong {
+  color: var(--color-resaltado);
+  font-weight: 500;
+}
+
+/*Ubicación, Estudios, Idiomas, Estado */
+.inicio-contenido > .datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px var(--margen);
+  margin-top: var(--margen);
+  padding-top: var(--padding);
+  border-top: 1px solid #30363d;
+}
+
+.inicio-contenido > .datos > li {
+  color: var(--color-secundario);
+  font-size: 0.95rem;
+}
+
+/* Etiqueta pequeña encima de cada dato */
+.inicio-contenido > .datos > li > span {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--fuente-titulos);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-primario);
+}
+
+
+/* =========================================================
+   SOBRE MÍ (COLLAGE)
+   ========================================================= */
+#sobre-mi {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 60px;                      /* Hueco para el menú fijo de arriba */
+}
+
+/* Título encima del texto */
+#sobre-mi > .contenido > .descripcion > h1 {
+  margin-bottom: var(--padding);
+}
+
+#sobre-mi > .contenido {
+  flex: 1;                                /* Ocupa todo el alto de la sección */
+  min-height: 0;                          /* Permite que se encoja sin salirse */
+  display: flex;
+  gap: var(--padding);
+  padding: var(--padding) var(--padding);
+}
+
+#sobre-mi > .contenido > .collage {
+  flex: 1.2;                              /* El collage un poco más ancho que el texto */
+  display: grid;                          /* Crea la cuadrícula */
+  grid-template-columns: 1.25fr 1fr;      /* 2 columnas: la izquierda algo más ancha */
+  grid-template-rows: repeat(3, minmax(0, 1fr)); /* 3 filas que se reparten el alto disponible */
+  gap: 10px;
+}
+
+#sobre-mi > .contenido > .collage > img {
+  width: 100%;                            /* Ocupa todo el ancho de su hueco */
+  height: 100%;                           /* Ocupa todo el alto de su hueco */
+  object-fit: cover;                      /* Recorta la imagen para que encaje sin estirarse */
+  border-radius: 20px;
+}
+
+/* Texto a la derecha, centrado en vertical */
+#sobre-mi > .contenido > .descripcion {
+  flex: 1;
+  align-self: center;
+  line-height: 1.7;
+}
+
+#foto1 {
+  grid-column: 1;                         /* Columna izquierda */
+  grid-row: 1;                            /* Fila 1 */
+}
+
+#foto2 {
+  grid-column: 2;                         /* Columna derecha */
+  grid-row: 1 / 3;                        /* Filas 1 y 2 */
+}
+
+#foto3 {
+  grid-column: 1;                         /* Columna izquierda */
+  grid-row: 2 / 4;                        /* Filas 2 y 3 */
+}
+
+#foto4 {
+  grid-column: 2;                         /* Columna derecha */
+  grid-row: 3;                            /* Fila 3 */
+}
+
+#foto5 {
+  grid-column: 1 / 3;                     /* Las 2 columnas (todo el ancho) */
+  grid-row: 4;                            /* Fila 4 */
+}
+
+
+/* =========================================================
+   FORMACIÓN (LÍNEA DE TIEMPO)
+   ========================================================= */
+#formacion {
+  padding: 100px var(--padding) var(--padding);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#formacion > h1 {
+  margin-bottom: var(--margen);
+}
+
+/* Línea vertical */
+#formacion > .linea-tiempo {
+  position: relative;                     /* Para colocar el cierre de la línea */
+  list-style: none;
+  border-left: 2px solid #30363d;
+  margin-left: 10px;
+  padding-bottom: 25px;                   /* La línea sigue un poco después del último estudio */
+}
+
+/* Cierre de la línea: rayita horizontal abajo del todo */
+#formacion > .linea-tiempo::after {
+  content: "";
+  position: absolute;
+  left: -9px;                             /* Centrada sobre la línea vertical */
+  bottom: 0;
+  width: 16px;
+  height: 2px;
+  background: #30363d;
+}
+
+#formacion > .linea-tiempo > li {
+  position: relative;
+  padding: 0 0 40px 30px;
+}
+
+#formacion > .linea-tiempo > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Punto sobre la línea (hecho con CSS, no es una imagen) */
+#formacion > .linea-tiempo > li::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--fondo);
+  border: 2px solid var(--color-terciario);
+}
+
+/* Punto verde del estudio actual */
+#formacion > .linea-tiempo > li.actual::before {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 5px rgba(101, 196, 12, 0.2);
+}
+
+#formacion > .linea-tiempo > li > .fecha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+/* Etiqueta "En curso" */
+#formacion > .linea-tiempo > li > .fecha > span {
+  padding: 2px 10px;
+  border: 1px solid var(--color-primario);
+  border-radius: 20px;
+  color: var(--color-primario);
+  font-size: 0.75rem;
+}
+
+#formacion > .linea-tiempo > li > h3 {
+  color: var(--color-secundario);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+#formacion > .linea-tiempo > li > .centro {
+  margin-bottom: 15px;
+}
+
+/* Etiquetas de asignaturas */
+#formacion > .linea-tiempo > li > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#formacion > .linea-tiempo > li > ul > li {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: var(--color-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   PROYECTOS: GALERÍA
+   ========================================================= */
+#proyectos {
+  padding: 100px var(--padding) var(--padding);
+}
+
+#proyectos > h1 {
+  text-align: center;
+}
+
+#proyectos > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  grid-auto-flow: dense;
+  gap: var(--padding);
+  margin-top: var(--margen);
+  text-align: center;
+}
+
+#proyectos > div > a {
+  display: block;
+}
+
+#proyectos > div > a > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid var(--color-terciario);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+#proyectos > div > a > img:hover {
+  transform: scale(1.05);
+  border-color: var(--color-primario);
+}
+
+/* Nombre debajo de cada imagen */
+#proyectos > div > a > p {
+  margin-top: 10px;
+  color: var(--color-terciario);
+}
+
+#proyectos > div > a:hover > p {
+  color: var(--color-primario);
+}
+
+
+/* =========================================================
+   PROYECTOS: VENTANA AMPLIADA
+   ========================================================= */
+#proyectos > aside {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding);
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10;                            /* Por encima del menú (z-index: 1) */
+}
+
+#proyectos > aside:target {
+  display: flex;
+}
+
+/* Clic en el fondo oscuro = cerrar */
+#proyectos > aside > a {
+  position: absolute;
+  inset: 0;
+}
+
+#proyectos > aside > article {
+  position: relative;
+  display: flex;
+  gap: var(--padding);
+  width: 100%;
+  max-width: 900px;
+  padding: var(--padding);
+  background: var(--fondo);
+  border: 1px solid var(--color-primario);
+  border-radius: 20px;
+  animation: aparecer 0.3s ease;
+}
+
+/* Botón X */
+#proyectos > aside > article > a {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 2rem;
+}
+
+#proyectos > aside > article > img {
+  width: 55%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+#proyectos > aside > article > div {
+  flex: 1;
+  align-self: center;
+}
+
+#proyectos > aside > article > div > h2 {
+  margin-bottom: 12px;
+}
+
+#proyectos > aside > article > div > p {
+  color: var(--color-secundario);
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+#contacto {
+  padding: 100px var(--padding) var(--padding);
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#contacto > h1 {
+  margin-bottom: var(--margen);
+}
+
+#contacto > .caja {
+  padding: var(--padding) var(--margen);
+  margin-bottom: var(--margen);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 15px;
+  line-height: 1.7;
+}
+
+/* "Disponible para prácticas" con punto verde que late */
+#contacto > .estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  margin-bottom: 40px;
+  border: 1px solid var(--color-primario);
+  border-radius: 20px;
+  color: var(--color-primario);
+  font-size: 0.9rem;
+}
+
+#contacto > .estado > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  animation: latido 1.5s ease-in-out infinite;
+}
+
+/* Tarjetas 2x2 */
+#contacto > .botones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--padding) var(--margen);
+}
+
+#contacto > .botones > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: var(--padding);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 15px;
+  text-align: left;
+  transition: border-color 0.3s;
+}
+
+#contacto > .botones > div:hover {
+  border-color: var(--color-primario);
+}
+
+/* Icono de cada red social */
+#contacto > .botones > div > img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Nombre: EMAIL, LINKEDIN... */
+#contacto > .botones > div > p {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-secundario);
+}
+
+/* Dato debajo, más flojito y fácil de copiar */
+#contacto > .botones > div > p > span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--fuente-texto);
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--color-terciario);
+  user-select: all;                       /* Con un clic se selecciona el dato entero */
+  word-break: break-all;                  /* Si es muy largo, baja de línea y no se sale */
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+body > footer {
+  margin-top: 60px;
+  padding: var(--padding);
+  border-top: 1px solid #30363d;
+  text-align: center;
+}
+
+body > footer > p {
+  font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+/* Ventana de proyecto al abrirse */
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Cursor del Inicio */
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
+/* Punto de "Disponible para prácticas" */
+@keyframes latido {
+  50% { opacity: 0.3; }
+}
+
+
+/* =========================================================
+   TABLET Y VENTANA A MEDIA PANTALLA (1100px o menos)
+   ========================================================= */
+@media (max-width: 1100px) {
+  /* El Inicio se divide en 2 columnas: texto a la izquierda y cmatrix a la derecha */
+  #inicio {
+    display: flex;
+    height: auto;                         /* Crece si el texto no cabe en una pantalla */
+    background-image: none;               /* La imagen pasa a la columna de la derecha (abajo) */
+  }
+
+  /* Columna izquierda: el texto */
+  .inicio-contenido {
+    flex: 1;
+    margin-right: 0;
+  }
+
+  /* Columna derecha: cmatrix, siempre al lado del texto y sin taparlo */
+  #inicio::after {
+    content: "";
+    flex: 0 0 38%;                        /* Ocupa el 38% del ancho */
+    background-image: url('./img/Inicio/cmatrix-fondo.png');
+    background-size: cover;
+    background-position: right center;   /* Enseña la parte derecha, que es donde están las letras */
+    background-repeat: no-repeat;
+  }
+
+  /* Menú: enlaces más juntos para que quepan */
+  body > nav > a {
+    margin-right: 10px;
+    margin-left: 10px;
+  }
+}
+
+
+/* =========================================================
+   MÓVIL (pantallas de 700px o menos)
+   ========================================================= */
+@media (max-width: 700px) {
+  /* En móvil la columna de cmatrix es más estrecha para dejar sitio al texto */
+  #inicio::after {
+    flex-basis: 22%;
+  }
+
+  /* Menú: los enlaces se centran y bajan de línea si no caben */
+  body > nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    padding: 12px var(--padding);
+  }
+
+  body > nav > a {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  /* Títulos de sección algo más pequeños */
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  /* Ventana de proyecto: imagen arriba y texto debajo */
+  #proyectos > aside {
+    padding: 10px;
+  }
+
+  #proyectos > aside > article {
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding-top: 45px;                    /* Hueco para la X */
+  }
+
+  #proyectos > aside > article > img {
+    width: 100%;
+    max-height: 50vh;
+  }
+
+  #proyectos > aside > article > div > h2 {
+    font-size: 1.5rem;
+  }
+
+  /* En móvil Sobre mí crece lo que necesite: collage arriba y texto debajo */
+  #sobre-mi {
+    height: auto;
+  }
+
+  #sobre-mi > .contenido {
+    flex-direction: column;
+  }
+
+  #sobre-mi > .contenido > .collage {
+    grid-template-rows: repeat(3, 90px);
+  }
+
+  /* En móvil el Inicio crece si el texto no cabe en una pantalla */
+  #inicio {
+    height: auto;
+  }
+
+  /* Quita el hueco de la derecha para que el texto quepa */
+  .inicio-contenido {
+    margin-right: 0;
+  }
+
+  .inicio-contenido > h2 {
+    font-size: 2rem;
+  }
+
+  #contacto > .botones {
+    grid-template-columns: 1fr;
+  }
 }
