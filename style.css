@@ -12,6 +12,8 @@
   /* Márgenes y espaciado */
   --margen:  30px;
   --padding: 20px;
+  --lateral:   40px;                      /* Margen izquierdo y derecho de TODA la página */
+  --ancho-max: 1400px;                    /* Ancho máximo del contenido en pantallas grandes */
 
   /* Fuentes */
   --fuente-titulos: "JetBrains Mono", monospace;
@@ -68,45 +70,55 @@ ul {
 
 
 /* =========================================================
+   SECCIONES: TODAS CON EL MISMO ANCHO Y EL MISMO MARGEN
+   ========================================================= */
+body > section {
+  max-width: var(--ancho-max);
+  margin: 0 auto;                         /* Centradas en pantallas grandes */
+  padding: 100px var(--lateral) 40px;     /* 100px arriba para que no las tape el menú */
+}
+
+
+/* =========================================================
    MENÚ
    ========================================================= */
 body > nav {
   display: flex;
   justify-content: space-between;
-  padding: var(--padding);
+  /* Mismo margen lateral que las secciones, también en pantallas muy anchas */
+  padding: var(--padding) max(var(--lateral), calc((100% - var(--ancho-max)) / 2 + var(--lateral)));
   background-color: var(--fondo);
   position: fixed;
   width: 100%;
   z-index: 1;
 }
 
-body > nav > a {
-  margin-right: var(--margen);
-  margin-left: var(--margen);
-}
-
 
 /* =========================================================
    INICIO
    ========================================================= */
+/* 2 columnas: texto a la izquierda y cmatrix a la derecha, en cualquier pantalla */
 #inicio {
-  margin: 0;
-  height: 100vh;  
+  display: flex;
+  gap: var(--margen);
   min-height: 100vh;
+}
+
+/* Columna izquierda: el texto */
+.inicio-contenido {
+  flex: 1;
+  min-width: 0;                           /* Evita que el texto empuje y se salga */
+  align-self: center;
+}
+
+/* Columna derecha: cmatrix */
+#inicio::after {
+  content: "";
+  flex: 0 0 42%;                          /* Ocupa el 42% del ancho */
   background-image: url('./img/Inicio/cmatrix-fondo.png');
   background-size: cover;
-  background-position: center;
+  background-position: right center;     /* Enseña la parte derecha, que es donde están las letras */
   background-repeat: no-repeat;
-}
-
-#inicio > h1 {
-  padding-top: 100px;
-  padding-left: var(--padding);
-}
-
-.inicio-contenido {
-  padding: 100px var(--padding) var(--padding);
-  margin-right: 650px;
 }
 
 .inicio-contenido > h2 {
@@ -173,21 +185,33 @@ body > nav > a {
 #sobre-mi {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  padding-top: 60px;                      /* Hueco para el menú fijo de arriba */
-}
-
-/* Título encima del texto */
-#sobre-mi > .contenido > .descripcion > h1 {
-  margin-bottom: var(--padding);
+  height: 100vh;                          /* La sección mide una pantalla */
 }
 
 #sobre-mi > .contenido {
   flex: 1;                                /* Ocupa todo el alto de la sección */
   min-height: 0;                          /* Permite que se encoja sin salirse */
   display: flex;
-  gap: var(--padding);
-  padding: var(--padding) var(--padding);
+  gap: var(--margen);
+}
+
+/* Título centrado encima del cuadro de texto */
+#sobre-mi > .contenido > .descripcion > h1 {
+  margin-bottom: var(--padding);
+  text-align: center;
+}
+
+/* Cuadro del texto (igual que en Contacto) */
+#sobre-mi > .contenido > .descripcion > .texto {
+  padding: var(--padding) var(--margen);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 15px;
+}
+
+/* Separación entre párrafos (en vez de <br>) */
+#sobre-mi > .contenido > .descripcion > .texto > p + p {
+  margin-top: 15px;
 }
 
 #sobre-mi > .contenido > .collage {
@@ -241,11 +265,6 @@ body > nav > a {
 /* =========================================================
    FORMACIÓN (LÍNEA DE TIEMPO)
    ========================================================= */
-#formacion {
-  padding: 100px var(--padding) var(--padding);
-  max-width: 900px;
-  margin: 0 auto;
-}
 
 #formacion > h1 {
   margin-bottom: var(--margen);
@@ -271,21 +290,26 @@ body > nav > a {
   background: #30363d;
 }
 
+/* Cada estudio va en un cuadro (igual que en Contacto) */
 #formacion > .linea-tiempo > li {
   position: relative;
-  padding: 0 0 40px 30px;
+  margin: 0 0 25px 30px;                  /* 30px de separación con la línea */
+  padding: var(--padding) var(--margen);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 15px;
 }
 
 #formacion > .linea-tiempo > li:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* Punto sobre la línea (hecho con CSS, no es una imagen) */
 #formacion > .linea-tiempo > li::before {
   content: "";
   position: absolute;
-  left: -9px;
-  top: 2px;
+  left: -40px;                            /* Vuelve hacia la línea: 30px de hueco + borde + medio punto */
+  top: 20px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -339,7 +363,7 @@ body > nav > a {
 #formacion > .linea-tiempo > li > ul > li {
   padding: 4px 12px;
   border-radius: 20px;
-  background: #161b22;
+  background: var(--fondo);
   border: 1px solid #30363d;
   color: var(--color-secundario);
   font-family: var(--fuente-texto);
@@ -350,10 +374,6 @@ body > nav > a {
 /* =========================================================
    PROYECTOS: GALERÍA
    ========================================================= */
-#proyectos {
-  padding: 100px var(--padding) var(--padding);
-}
-
 #proyectos > h1 {
   text-align: center;
 }
@@ -468,9 +488,6 @@ body > nav > a {
    CONTACTO
    ========================================================= */
 #contacto {
-  padding: 100px var(--padding) var(--padding);
-  max-width: 850px;
-  margin: 0 auto;
   text-align: center;
 }
 
@@ -565,7 +582,7 @@ body > nav > a {
    ========================================================= */
 body > footer {
   margin-top: 60px;
-  padding: var(--padding);
+  padding: var(--padding) var(--lateral);
   border-top: 1px solid #30363d;
   text-align: center;
 }
@@ -599,33 +616,19 @@ body > footer > p {
    TABLET Y VENTANA A MEDIA PANTALLA (1100px o menos)
    ========================================================= */
 @media (max-width: 1100px) {
-  /* El Inicio se divide en 2 columnas: texto a la izquierda y cmatrix a la derecha */
-  #inicio {
-    display: flex;
-    height: auto;                         /* Crece si el texto no cabe en una pantalla */
-    background-image: none;               /* La imagen pasa a la columna de la derecha (abajo) */
+  /* Margen lateral algo más pequeño */
+  :root {
+    --lateral: 30px;
   }
 
-  /* Columna izquierda: el texto */
-  .inicio-contenido {
-    flex: 1;
-    margin-right: 0;
-  }
-
-  /* Columna derecha: cmatrix, siempre al lado del texto y sin taparlo */
+  /* Inicio: la columna de cmatrix un poco más estrecha */
   #inicio::after {
-    content: "";
-    flex: 0 0 38%;                        /* Ocupa el 38% del ancho */
-    background-image: url('./img/Inicio/cmatrix-fondo.png');
-    background-size: cover;
-    background-position: right center;   /* Enseña la parte derecha, que es donde están las letras */
-    background-repeat: no-repeat;
+    flex-basis: 35%;
   }
 
-  /* Menú: enlaces más juntos para que quepan */
-  body > nav > a {
-    margin-right: 10px;
-    margin-left: 10px;
+  /* Inicio: el nombre algo más pequeño para que quepa */
+  .inicio-contenido > h2 {
+    font-size: 2.4rem;
   }
 }
 
@@ -634,9 +637,9 @@ body > footer > p {
    MÓVIL (pantallas de 700px o menos)
    ========================================================= */
 @media (max-width: 700px) {
-  /* En móvil la columna de cmatrix es más estrecha para dejar sitio al texto */
-  #inicio::after {
-    flex-basis: 22%;
+  /* Margen lateral de móvil */
+  :root {
+    --lateral: 20px;
   }
 
   /* Menú: los enlaces se centran y bajan de línea si no caben */
@@ -644,17 +647,56 @@ body > footer > p {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 18px;
-    padding: 12px var(--padding);
+    padding: 12px var(--lateral);
   }
 
   body > nav > a {
-    margin: 0;
     font-size: 0.9rem;
   }
 
   /* Títulos de sección algo más pequeños */
   h1 {
     font-size: 2.8rem;
+  }
+
+  /* Inicio: columna de cmatrix estrecha para dejar sitio al texto */
+  #inicio {
+    gap: 15px;
+  }
+
+  #inicio::after {
+    flex-basis: 22%;
+  }
+
+  .inicio-contenido > h2 {
+    font-size: 2rem;
+  }
+
+  /* Sobre mí crece lo que necesite: collage arriba y título + texto debajo */
+  #sobre-mi {
+    height: auto;
+  }
+
+  #sobre-mi > .contenido {
+    flex-direction: column;
+  }
+
+  #sobre-mi > .contenido > .collage {
+    grid-template-rows: repeat(3, 90px);
+  }
+
+  #sobre-mi > .contenido > .descripcion > .texto {
+    padding: var(--padding);
+  }
+
+  /* Formación: cuadros más pegados a la línea */
+  #formacion > .linea-tiempo > li {
+    margin-left: 20px;
+    padding: var(--padding);
+  }
+
+  #formacion > .linea-tiempo > li::before {
+    left: -30px;
   }
 
   /* Ventana de proyecto: imagen arriba y texto debajo */
@@ -678,31 +720,9 @@ body > footer > p {
     font-size: 1.5rem;
   }
 
-  /* En móvil Sobre mí crece lo que necesite: collage arriba y texto debajo */
-  #sobre-mi {
-    height: auto;
-  }
-
-  #sobre-mi > .contenido {
-    flex-direction: column;
-  }
-
-  #sobre-mi > .contenido > .collage {
-    grid-template-rows: repeat(3, 90px);
-  }
-
-  /* En móvil el Inicio crece si el texto no cabe en una pantalla */
-  #inicio {
-    height: auto;
-  }
-
-  /* Quita el hueco de la derecha para que el texto quepa */
-  .inicio-contenido {
-    margin-right: 0;
-  }
-
-  .inicio-contenido > h2 {
-    font-size: 2rem;
+  /* Contacto: tarjetas una debajo de otra */
+  #contacto > .caja {
+    padding: var(--padding);
   }
 
   #contacto > .botones {
